@@ -106,7 +106,7 @@ Lua RTOS allows the programmer to access to external ADC units using the same AP
 
     [MCP3208 Datasheet](http://ww1.microchip.com/downloads/en/DeviceDoc/21298D.pdf)
 
-# Configuration funcions
+# Configuration functions
 
 ## instance = adc.attach(id, channel, [resolution, vref, max value])
 
