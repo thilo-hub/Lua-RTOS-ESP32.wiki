@@ -4,6 +4,8 @@ Lua RTOS has support for the following network services:
 * [HTTP](#http)
 * [Captive DNS](#captive-dns)
 * [MDNS](#mdns)
+* [CAN] (#can)
+
 
 ## SNTP
 
@@ -134,3 +136,29 @@ service = "_http"
 protocol = "_tcp"
 mdns:removeservice(service, protocol)
 ```
+
+## CAN
+
+This service enables the internal CAN interface to be send over TCP.
+
+```lua
+net.service.can.start(interface , can-speed , port [, hostname])
+net.service.can.stop()
+```
+
+* interface is the can-interface (usually 0)
+* can-speed is in Bits/second
+* port is the port number to listen on or to connect to
+* hostname is optional, if not given, then the service will listen for connections,
+               otherwise it will try to connect to the remote port.
+
+The GW data format is:
+  16 Bytes:  {32-bit ID} {8-bit DLC} {24-bit reserved} {64-bit can-data}
+  The ID-word also contains the RTR/FF bit as below
+
+ >      3         2         1         0
+ >     10987654321098765432109876543210
+ >     || '---------------------------' 29 Bits ID
+ >     |'----- RTR
+ >     '------ FF
+     
