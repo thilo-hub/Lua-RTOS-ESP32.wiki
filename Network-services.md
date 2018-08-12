@@ -4,7 +4,7 @@ Lua RTOS has support for the following network services:
 * [HTTP](#http)
 * [Captive DNS](#captive-dns)
 * [MDNS](#mdns)
-* [CAN] (#can)
+* [CAN](#can)
 
 
 ## SNTP
